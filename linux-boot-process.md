@@ -12,3 +12,5 @@ The code/instruction perform a checklist called POST `(Power On Self Test)`. If 
 > information like the bootloader's location, the system partition's
 > location and the bootloader's executable path. We can use any
 > bootloader we want as long as it is  compatible with the firmware's boot protocol.
+
+The bootloader's job is to load the kernel from bootable device and initramfs `(initial RAM filesystem)` into memory. In Linux a tiny temporary filesystem is stored in RAM as initramfs . This is done to set up the hardware and their drivers properly. As soon as the process completes, the kernel reads the storage and mounts the root file system. From this point onward, the Linux kernel manages everything like CPU, Memory, Storage, Network etc.
