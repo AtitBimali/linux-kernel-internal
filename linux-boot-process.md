@@ -16,31 +16,25 @@ The code/instruction perform a checklist called POST `(Power On Self Test)`. If 
 The bootloader's job is to load the kernel from bootable device and initramfs `(initial RAM filesystem)` into memory. In Linux a tiny temporary filesystem is stored in RAM as initramfs . This is done to set up the hardware and their drivers properly. As soon as the process completes, the kernel reads the storage and mounts the root file system. The system then transitions from the temporary initramfs environment to the real root filesystem. The kernel starts the first userspace process by executing an init program, typically `systemd` (aka **PID 1**). `systemd` acts as the system and service manager. It manages services, processes, mounts, sockets, and other system resources, bringing the system into its intended operating state.
 
 
-
 ```mermaid
 flowchart LR
-    A["Power On"] --> B["CPU Initialization"]
-    B --> C["Reset Vector"]
-    C --> D["BIOS / UEFI Firmware"]
-    D --> E["POST"]
-    E --> F["Boot Device Selection"]
-    F --> G["Load Bootloader"]
-    G --> H["Load Linux Kernel"]
-    H --> I["Load initramfs"]
-    I --> J["Kernel Initialization"]
-    J --> K["Execute initramfs"]
-    K --> L["Load Required Drivers / Modules"]
-    L --> M["Prepare Root Filesystem"]
-    M --> N["Mount Real Root Filesystem"]
-    N --> O["Switch to Real Root"]
-    O --> P["Execute First Userspace Process"]
-    P --> Q["PID 1 - systemd"]
-    Q --> R["Start System Services"]
-    R --> S["System Ready"]
+    A["<b>1. CPU & FIRMWARE</b><br/>Power On<br/>CPU Initialization<br/>Reset Vector<br/>BIOS / UEFI<br/>POST<br/>Boot Device Selection"]
 
-    style A fill:#dbeafe,stroke:#2563eb,color:#111
-    style Q fill:#dcfce7,stroke:#16a34a,color:#111
-    style S fill:#dcfce7,stroke:#16a34a,color:#111
+    B["<b>2. BOOTLOADER</b><br/>Locate Bootloader<br/>Load Kernel<br/>Load initramfs<br/>Transfer Control to Kernel"]
+
+    C["<b>3. KERNEL & INITRAMFS</b><br/>Kernel Initialization<br/>Execute initramfs<br/>Load Required Modules<br/>Prepare Root Filesystem"]
+
+    D["<b>4. ROOT FILESYSTEM</b><br/>Mount Real Root<br/>Switch from initramfs<br/>Prepare Userspace"]
+
+    E["<b>5. USERSPACE</b><br/>Execute First Process<br/>PID 1 - systemd<br/>Start System Services<br/>System Ready"]
+
+    A --> B --> C --> D --> E
+
+    style A fill:#e8eaff,stroke:#6366f1,color:#111
+    style B fill:#e0f2fe,stroke:#0284c7,color:#111
+    style C fill:#fef3c7,stroke:#d97706,color:#111
+    style D fill:#fce7f3,stroke:#db2777,color:#111
+    style E fill:#dcfce7,stroke:#16a34a,color:#111
 ```
 
 
