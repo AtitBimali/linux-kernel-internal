@@ -16,22 +16,35 @@ The code/instruction perform a checklist called POST `(Power On Self Test)`. If 
 The bootloader's job is to load the kernel from bootable device and initramfs `(initial RAM filesystem)` into memory. In Linux a tiny temporary filesystem is stored in RAM as initramfs . This is done to set up the hardware and their drivers properly. As soon as the process completes, the kernel reads the storage and mounts the root file system. The system then transitions from the temporary initramfs environment to the real root filesystem. The kernel starts the first userspace process by executing an init program, typically `systemd` (aka **PID 1**). `systemd` acts as the system and service manager. It manages services, processes, mounts, sockets, and other system resources, bringing the system into its intended operating state.
 
 
-
 ```mermaid
-flowchart LR
-    A[Power On] --> B[CPU Initialization] --> C[Reset Vector] --> D[BIOS / UEFI] --> E[POST] --> F[Boot Device Selection]
-```
+flowchart TD
+    A["Power On"] --> B["CPU Initialization"]
+    B --> C["Execute Reset Vector"]
 
+    C --> D["BIOS / UEFI Firmware"]
+    D --> E["POST - Hardware Checks"]
+    E --> F["Boot Device Selection"]
 
-```mermaid
-flowchart LR
-    A[Load Bootloader] --> B[Load Linux Kernel] --> C[Load initramfs] --> D[Kernel Initialization] --> E[Execute initramfs]
-```
+    F --> G["Load Bootloader"]
 
+    G --> H["Load Linux Kernel"]
+    H --> I["Load initramfs"]
+    I --> J["Kernel Initialization"]
 
-```mermaid
-flowchart LR
-    A[Prepare Root Filesystem] --> B[Mount Real Root] --> C[Switch to Real Root] --> D[Execute PID 1] --> E[systemd] --> F[System Ready]
+    J --> K["Execute initramfs Environment"]
+    K --> L["Load Required Drivers / Modules"]
+    L --> M["Prepare Root Filesystem"]
+    M --> N["Mount Real Root Filesystem"]
+    N --> O["Switch to Real Root Filesystem"]
+
+    O --> P["Execute First Userspace Process"]
+    P --> Q["PID 1 - systemd"]
+    Q --> R["Start System Services"]
+    R --> S["System Ready"]
+
+    style A fill:#dbeafe,stroke:#2563eb,color:#111
+    style Q fill:#dcfce7,stroke:#16a34a,color:#111
+    style S fill:#dcfce7,stroke:#16a34a,color:#111
 ```
 
 
